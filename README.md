@@ -12,7 +12,7 @@ One big screenshot viewer with the details beside it and a dock of apps at the b
   *In progress* (DubAI and the rest of `data/in-progress.json`) and *Library*
   (Spartan Native). Public repos not in `showcase.json` get a *More on GitHub* group.
 - **3D cover flow** of the selected app's screenshots in device frames (window, TV,
-  phone, or the ClaudeProfileBar panel mock-up), with an accent glow and a grid floor.
+  phone, or ClaudeProfileBar's panel on a menu bar backdrop), with an accent glow and a grid floor.
   Switching apps swings the scene round in 3D.
 - **Details panel**: live GitHub facts for published apps, highlights and stack for
   the others, Mindheim's seven apps, Spartan Native's repos and packages.
@@ -34,7 +34,7 @@ The original home page, still linked from the top bar.
   frame, with a colour glow that follows the current app and per-app progress bars.
 - **Device frames** per app (`frame` in `data/showcase.json`): a macOS window for
   desktop apps, a TV for PlexVerse, and a menu-bar desktop for ClaudeProfileBar,
-  whose panel is a live HTML mock-up taken from the top of its homepage.
+  with the screenshots from its homepage (dark ones here; the home page follows the theme).
 - **One section per project** with its own sliding screenshot carousel (swipe on
   touch screens), clickable thumbnails, live GitHub stats and links to the **homepage**, the
   **GitHub Pages** site and the **source**.
@@ -51,14 +51,15 @@ The original home page, still linked from the top bar.
   *More on GitHub*.
 - **In progress** section at the end of the classic page, for apps that aren't
   published as source. Mindheim comes first, with a card that links to its own
-  page. Next comes DubAI (FanSUB and GameDUB) with one screenshot of each app,
+  page. Next comes DubAI (FanDUB and GameDUB) with one screenshot of each app,
   linking to its showcase site, copied in whole into `dubai/` from the DubAI
   repo's `site/` folder (copy it again with
   `rsync -a --exclude .DS_Store ../DubAI/site/ dubai/` after a change there, then
-  put back the Home icon in its nav, linking to `../index.html#DubAI`). Last, a card
+  put back the Home icon as the first item of every page's `.menu`, linking to
+  `../index.html#DubAI`). Last, a card
   links to the **In progress** page (`in-progress.html`)
   with Kajszi szimulátor, BrickSplit (its Android and iOS apps side by side in
-  phone frames), Raklap Rendező and Fejlesztőház.
+  phone frames), Termin, Raklap Rendező and Fejlesztőház.
 - **Mindheim** page (`mindheim.html`): the seven learning apps live on
   [mindheim.app](https://mindheim.app), each with its own section, screenshots,
   highlights and a link to its subdomain, plus the app that's coming next and what
@@ -77,7 +78,7 @@ The original home page, still linked from the top bar.
   To feature a new app, drop its screenshots there and add an entry.
 - `data/in-progress.json` and `data/mindheim.json` hold the curated content of the
   other two pages; `card` in `data/mindheim.json` is the Mindheim card on the classic page (the home page uses its kicker, tagline and description). Their screenshots are in `assets/shots/` too. A project's
-  `devices` can list several frames (`window`, `tv`, `android`, `ios`), each with
+  `devices` can list several frames (`window`, `bare`, `tv`, `android`, `ios`), each with
   its own screenshots.
 - `data/profile.json` and `data/repos.json` are a fallback snapshot used when
   the API is rate-limited (60 requests/hour per visitor IP). The

@@ -1,4 +1,4 @@
-/* DubAI FanSUB site — shared by index.html and scenarios.html.
+/* DubAI site — shared by index.html (both apps), fandub.html, gamedub.html and scenarios.html.
    VOICE  a warm, credible pitch to fansub and voice-acting communities
    IDEA   a dubbing cue sheet: speakers keep their colours (amber, blue, green, violet)
    COLOUR the app's own night wall (deep indigo, warm glow), amber accent, four speaker colours
@@ -24,9 +24,20 @@ section,header{position:relative;isolation:isolate;scroll-margin-top:8px}
 header.wall::before{inset:0 0 -200px;background:radial-gradient(60% 45% at 10% 0%,var(--glow1),transparent 70%),radial-gradient(50% 40% at 92% 14%,var(--glow2),transparent 70%);-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
 #browser::before,#who::before{content:"";position:absolute;inset:-160px 0;z-index:-1;pointer-events:none;background:radial-gradient(40% 32% at 85% 55%,var(--glow1),transparent 70%);opacity:.6;-webkit-mask:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
 #who::before{background:radial-gradient(40% 32% at 15% 50%,var(--glow2),transparent 70%)}
-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:18px max(5vw,16px)}
-.logo{display:flex;align-items:center;gap:10px;font:800 19px "Inter Tight",sans-serif;color:var(--ink);text-decoration:none;margin-right:auto}
+/* DubAI on the left, the two apps in the middle, the page's menu on the right */
+nav{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px 24px;padding:18px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font:800 19px "Inter Tight",sans-serif;color:var(--ink);text-decoration:none;justify-self:start}
 .logo svg{width:30px;height:30px}
+.switch{display:flex;align-items:center;gap:4px}
+.switch a{display:flex;align-items:center;gap:10px;padding:6px 8px;border:1px solid transparent;border-radius:14px;font:800 17px "Inter Tight",sans-serif;color:var(--ink);text-decoration:none;transition:background-color .15s,border-color .15s}
+.switch a:hover{background:var(--bg2)}
+.switch a[aria-current=page]{background:var(--bg2);border-color:var(--line)}
+.switch svg{display:block;width:30px;height:30px}
+.menu{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px 22px}
+.menu a{white-space:nowrap}
+/* too narrow for one line: the menu moves under the apps, and on a phone the apps move under DubAI */
+@media(max-width:1760px){.menu{grid-column:1 / -1;justify-content:center}}
+@media(max-width:600px){.switch{grid-column:1 / -1;justify-self:center}}
 nav a.l{color:var(--soft);text-decoration:none;font-size:15px;padding:8px 0}
 nav a.l:hover,nav a.l[aria-current=page]{color:var(--ink)}
 nav a.cta{color:#1a1408;background:var(--amber);text-decoration:none;font-weight:600;font-size:15px;padding:8px 16px;border-radius:999px}
@@ -154,7 +165,6 @@ a.card .more{display:inline-block;margin-top:12px;color:var(--amberInk);font-wei
 .gd .soon{opacity:.85;border-style:dashed}
 .gd code{font:500 .88em ui-monospace,Menlo,monospace;padding:1px 5px;border-radius:6px;background:color-mix(in srgb,var(--teal) 12%,transparent)}
 .t-gd{background:color-mix(in srgb,var(--teal) 24%,transparent);color:var(--tealInk)}
-nav a.l.gdl{color:var(--tealInk);font-weight:600}
 .newapp{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:8px 16px 8px 10px;border-radius:999px;background:var(--bg2);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px}
 .newapp b{font-weight:600}
 .newapp .tag{margin:0}
@@ -190,3 +200,46 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 @media(max-width:860px){.top,.swap,.two,.ai-feat,.ai-feat.flip,.scen-body{grid-template-columns:minmax(0,1fr)}.ai-feat.flip .ai-text{order:0}.voices{display:none}.stage .mac{width:100%}.bwin{position:relative;right:auto;width:78%;margin:-10% 0 0 4%}.stage .ph{width:22%;bottom:0}.stage{padding-bottom:0}}
 @media(max-width:600px){.row{grid-template-columns:minmax(0,1fr);gap:4px}.row .arr{display:none}.car{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}.car .mac{grid-column:1 / -1;grid-row:1}.car .arrow{width:100%;border-radius:999px;height:44px}.chips{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:6px}.gallery .pair{grid-template-columns:minmax(0,1fr)}.scen-head{grid-template-columns:minmax(0,1fr)}.scen-num{display:none}}
 .shot figcaption{margin:0;padding:8px 12px;background:var(--bg2);border-top:1px solid var(--line)}
+/* GameDUB's own page: the accent turns teal */
+body.gd{--amber:var(--teal);--amberInk:var(--tealInk)}
+.hero{margin-top:40px;max-width:1080px}
+/* Main page: the two apps */
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;margin-top:40px}
+.app{display:block;border-radius:22px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);color:inherit;text-decoration:none;box-shadow:0 24px 50px rgba(5,8,20,.2);transition:border-color .2s}
+.app.fd:hover{border-color:#f2a93b}
+.app.gd:hover{border-color:var(--teal)}
+.app .th{aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line);background:#05070d}
+.app .th img{width:100%;height:100%;object-fit:cover;object-position:top}
+.app .body{padding:22px 24px 24px}
+.app .gd-logo{font-size:22px;margin-bottom:10px}
+.app p{color:var(--soft)}
+.app .more{display:inline-block;margin-top:14px;font-weight:600;color:light-dark(#8a5200,#f6b955)}
+.app.gd .more{color:var(--tealInk)}
+/* Main page: one screen from each app in a single frame, divided where the visitor drags */
+@property --pos{syntax:"<percentage>";inherits:true;initial-value:50%}
+.split{--pos:50%;transition:--pos .15s ease-out;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 50px rgba(5,8,20,.3);background:var(--bg2)}
+.split.dragging{transition:none}
+@media(prefers-reduced-motion:reduce){.split{transition:none}}
+.split .frame{position:relative;aspect-ratio:16/10;overflow:hidden;background:#05070d;cursor:ew-resize;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.split .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;pointer-events:none}
+.split .over{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.split input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.split .handle{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;transform:translateX(-50%);background:var(--amber);box-shadow:0 0 12px rgba(5,8,20,.6);pointer-events:none}
+/* the knob stays inside the frame when the divider is at an edge */
+.split .frame::after{content:"\2039\2002\203A";position:absolute;left:clamp(21px,var(--pos),100% - 21px);top:50%;pointer-events:none;width:42px;height:42px;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;white-space:nowrap;background:var(--amber);color:#1a1408;font:700 20px/1 Inter,sans-serif;box-shadow:0 6px 18px rgba(5,8,20,.45)}
+.split .frame:has(input:focus-visible)::after{outline:3px solid var(--ink);outline-offset:2px}
+.split figcaption{display:flex;justify-content:space-between;gap:8px;margin:0;padding:6px;border-top:1px solid var(--line)}
+.split button{display:grid;grid-template-columns:28px auto;column-gap:10px;align-items:center;align-content:center;max-width:50%;min-height:48px;padding:6px 10px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--ink);font:13px/1.35 Inter,sans-serif;text-align:left;cursor:pointer}
+.split button svg{grid-column:1;grid-row:1 / span 2;width:28px;height:28px}
+.split button b{font:800 15px "Inter Tight",sans-serif}
+.split button span{color:var(--soft)}
+.split button b:last-child{grid-row:span 2}
+.split .s-gd{grid-template-columns:auto 28px;text-align:right}
+.split .s-gd svg{grid-column:2;grid-row:1 / span 2}
+.split .s-gd b,.split .s-gd span{grid-column:1}
+.split .s-gd b{grid-row:1}
+.split .s-gd b:last-child{grid-row:1 / span 2}
+.split button:hover{border-color:var(--line)}
+@media(max-width:600px){.split button span{display:none}.split button b,.split .s-gd b{grid-row:1 / span 2}}
+.split .s-fd[aria-pressed=true]{border-color:#f2a93b}
+.split .s-gd[aria-pressed=true]{border-color:var(--teal)}

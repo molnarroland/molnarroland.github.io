@@ -42,7 +42,6 @@
       const item = this.items[i];
       if (!item.childElementCount) {
         item.innerHTML = this.render(this.slides[i]);
-        fitDesks(item);
       }
       return item;
     }
@@ -113,13 +112,9 @@
   /* ---------------- Device frames ----------------
      window  — desktop or web app: macOS window chrome, 16:10 screenshots
      tv      — TV app: bezel and stand, 16:9 screenshots
-     menubar — menu bar app: a desktop with a live HTML mock-up of the panel
+     menubar — menu bar app: a desktop with a cut-out of the panel on it
+     bare    — window captures that bring their own chrome and shadow, 3:2
      android / ios — phone apps: a handset around a portrait screenshot */
-  const DESK_W = 540; // design width of the menubar scene; scaled to fit
-  const deskObserver = new ResizeObserver((entries) => entries.forEach((e) => {
-    e.target.style.setProperty("--k", e.contentRect.width / DESK_W);
-  }));
-  const fitDesks = (root) => root.querySelectorAll(".desk").forEach((d) => deskObserver.observe(d));
   const PHONES = new Set(["android", "ios"]);
   const isPhone = (kind) => PHONES.has(kind);
 
@@ -128,23 +123,16 @@
       return `<div class="tv"><div class="tv-bezel"><div class="tv-screen">${inner}</div></div><div class="tv-stand" aria-hidden="true"></div></div>`;
     }
     if (kind === "menubar") return `<div class="desk">${inner}</div>`;
+    if (kind === "bare") return `<div class="bare">${inner}</div>`;
     if (isPhone(kind)) {
       return `<div class="phone ${kind}"><div class="phone-screen">${inner}</div><i class="cam" aria-hidden="true"></i></div>`;
     }
     return `<div class="window"><div class="window-bar"><span class="lights"><i></i><i></i><i></i></span><span class="window-title">${esc(title)}</span></div><div class="screen">${inner}</div></div>`;
   }
 
-  // Live HTML stand-ins for apps that are best shown as UI rather than a
-  // screenshot. Pages register them by name; a shot "component:<name>" uses one.
-  const COMPONENTS = {};
-  function shotHTML(s) {
-    if (s.component) return COMPONENTS[s.component]?.() ?? "";
-    return `<img src="${esc(s.src)}" alt="${esc(s.caption)}" draggable="false" decoding="async">`;
-  }
-  const isImage = (s) => !s.component;
+  const shotHTML = (s) => `<img src="${esc(s.src)}" alt="${esc(s.caption)}" draggable="false" decoding="async">`;
   // [src, caption] pairs from the JSON files → slide objects.
-  const toShots = (list) => (list || []).map(([src, caption]) =>
-    src.startsWith("component:") ? { component: src.slice(10), caption } : { src, caption });
+  const toShots = (list) => (list || []).map(([src, caption]) => ({ src, caption }));
 
   /* ---------------- Hero stage ----------------
      Slides from every project, interleaved so consecutive slides come from
@@ -176,7 +164,6 @@
       onChange: (i, s) => {
         const p = s.project;
         stage.style.setProperty("--stage-accent", p.accent);
-        view.classList.toggle("zoomable", isImage(s));
         const pi = projects.indexOf(p);
         barBtns.forEach((b, k) => {
           b.classList.remove("active");
@@ -193,11 +180,8 @@
     barBtns.forEach((b, k) => b.addEventListener("click", () => {
       carousel.go(slides.findIndex((s) => s.project === projects[k]));
     }));
-    const images = slides.filter(isImage);
-    onTap(view, () => {
-      const s = slides[carousel.i];
-      if (isImage(s)) openLightbox(images, images.indexOf(s));
-    });
+    view.classList.add("zoomable");
+    onTap(view, () => openLightbox(slides, carousel.i));
     stage.addEventListener("mouseenter", () => { carousel.setPaused(true); stage.classList.add("paused"); });
     stage.addEventListener("mouseleave", () => { carousel.setPaused(false); stage.classList.remove("paused"); });
     watch(view, carousel);
@@ -211,7 +195,7 @@
     const wrap = document.createElement("div");
     wrap.className = "device-wrap";
     const thumbHTML = thumbs && shots.length > 1
-      ? `<div class="p-thumbs ${esc(kind || "window")}">${shots.map((s) => `<button aria-label="${esc(s.caption)}">${isImage(s) ? `<img src="${esc(s.src)}" alt="" loading="lazy">` : esc(s.caption)}</button>`).join("")}</div>`
+      ? `<div class="p-thumbs ${esc(kind || "window")}">${shots.map((s) => `<button aria-label="${esc(s.caption)}"><img src="${esc(s.src)}" alt="" loading="lazy"></button>`).join("")}</div>`
       : "";
     wrap.innerHTML = `<div class="device">${frame(kind, '<div class="p-carousel"></div>', title)}</div>${thumbHTML}`;
     host.appendChild(wrap);
@@ -219,12 +203,10 @@
     const view = wrap.querySelector(".p-carousel");
     const titleEl = wrap.querySelector(".window-title");
     const thumbBtns = [...wrap.querySelectorAll(".p-thumbs button")];
-    fitDesks(wrap);
     const carousel = new Carousel(view, shots, {
       interval,
       onChange: (i, s) => {
         if (titleEl) titleEl.textContent = `${title} — ${s.caption}`;
-        view.classList.toggle("zoomable", isImage(s));
         wrap.dispatchEvent(new CustomEvent("slide", { detail: { i, s } }));
         const on = thumbBtns[i];
         if (!on) return;
@@ -234,11 +216,9 @@
       },
     });
     thumbBtns.forEach((t, k) => t.addEventListener("click", () => carousel.go(k)));
-    const images = shots.filter(isImage).map((s) => ({ ...s, project }));
-    onTap(view, () => {
-      const k = shots.filter(isImage).indexOf(shots[carousel.i]);
-      if (k >= 0) openLightbox(images, k);
-    });
+    view.classList.add("zoomable");
+    const images = shots.map((s) => ({ ...s, project }));
+    onTap(view, () => openLightbox(images, carousel.i));
     wrap.addEventListener("mouseenter", () => { carousel.setPaused(true); wrap.classList.add("paused"); });
     wrap.addEventListener("mouseleave", () => { carousel.setPaused(false); wrap.classList.remove("paused"); });
     watch(view, carousel);
@@ -341,8 +321,8 @@
   requestAnimationFrame(() => document.querySelectorAll(".hero .reveal").forEach((el) => el.classList.add("in")));
 
   window.SC = {
-    reduceMotion, $, esc, getJSON, ICON, COMPONENTS, Carousel, swipe, onTap, watch, fitDesks,
-    frame, isPhone, shotHTML, isImage, toShots, renderHero, deviceCarousel,
+    reduceMotion, $, esc, getJSON, ICON, Carousel, swipe, onTap, watch,
+    frame, isPhone, shotHTML, toShots, renderHero, deviceCarousel,
     tilt, reveals, glowCards, scrollSpy, countUp, openLightbox,
   };
 })();

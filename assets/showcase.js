@@ -90,7 +90,7 @@
     }
     return out;
   }
-  const FRAME = { window: "window", tv: "tv", menubar: "desk", android: "phone", ios: "phone" };
+  const FRAME = { window: "window", tv: "tv", menubar: "desk", bare: "bare", android: "phone", ios: "phone" };
 
   /* ---------------- Data → items ---------------- */
   async function loadGitHub() {
@@ -108,10 +108,11 @@
   }
 
   const DUBAI_SHOTS = [
-    ["fs-dashboard", "FanSUB · Dashboard"], ["fs-assign", "FanSUB · Assign lines"], ["fs-generate", "FanSUB · Generate voices"],
-    ["fs-voice", "FanSUB · Voice panel"], ["fs-takes", "FanSUB · Takes inbox"], ["fs-theatre", "FanSUB · Theatre"],
+    ["fs-dashboard", "FanDUB · Dashboard"], ["fs-assign", "FanDUB · Assign lines"], ["fs-generate", "FanDUB · Generate voices"],
+    ["fs-voice", "FanDUB · Voice panel"], ["fs-takes", "FanDUB · Takes inbox"], ["fs-theatre", "FanDUB · Theatre"],
     ["web-booth", "Recording booth in the browser"], ["gd-projects", "GameDUB · Projects"], ["gd-gamefiles", "GameDUB · Game files"],
     ["gd-lines", "GameDUB · Lines"], ["gd-script", "GameDUB · Script"], ["gd-timing", "GameDUB · Timing"],
+    ["gd-voices", "GameDUB · Voices"], ["gd-takes", "GameDUB · Takes"], ["gd-effects", "GameDUB · Effects"], ["gd-export", "GameDUB · Export"],
   ].map(([f, caption]) => ({ dark: `dubai/img/${f}.webp`, light: `dubai/img/light/${f}.webp`, caption, frame: "window", title: caption.split(" · ")[0] }));
 
   function buildItems({ list }, showcase, mindheim, wip) {
@@ -123,10 +124,7 @@
       const r = byName.get(p.name.toLowerCase());
       if (!r) continue;
       const frame = FRAME[p.frame] || "window";
-      const real = p.shots.filter(([s]) => !s.startsWith("component:"));
-      const shots = real.length
-        ? mergePairs(real, { frame, title: r.name })
-        : [{ caption: "Menu bar panel", frame: "desk", html: profilePanelMock() }];
+      const shots = mergePairs(p.shots, { frame, title: r.name });
       items.push({ id: p.name, name: r.name, group: "published", kind: "published", icon: p.icon, accent: p.accent, platform: p.platform, tagline: p.tagline, repo: r, shots });
     }
 
@@ -171,16 +169,6 @@
     return items.sort((a, b) => rank(a) - rank(b));
   }
 
-  function profilePanelMock() {
-    const row = (label, p, w, hot) => `
-      <div class="mock-row"><div class="n"><span>${p}%</span><span>${label}</span><span>${w}%</span></div>
-      <div class="mock-track"><i class="p" style="width:${p / 2}%"></i><i class="w${hot ? " hot" : ""}" style="width:${w / 2}%"></i></div></div>`;
-    return `<div class="mock" role="img" aria-label="Claude Profile Bar's menu bar panel showing Personal and Work usage side by side">
-      <div class="mock-bar"><span>Wi‑Fi</span><span>42%</span><span>Fri 9:41</span></div>
-      <div class="mock-panel"><div class="mock-head"><span class="mock-pill p">Personal ✓</span><span class="mock-pill w">Work</span></div>
-        ${row("SESSION", 42, 7)}${row("WEEK", 18, 81)}${row("WEEK, OPUS", 64, 97, true)}</div></div>`;
-  }
-
   /* ---------------- State ---------------- */
   const S = { items: [], i: -1, k: 0, playing: !reduceMotion, hover: false, timer: null, token: 0 };
   const current = () => S.items[S.i];
@@ -211,7 +199,8 @@
     switch (s.frame) {
       case "tv": return `<div class="frame f-tv">${img}</div>`;
       case "phone": return `<div class="frame f-phone">${img}</div>`;
-      case "desk": return `<div class="frame f-desk">${s.html}</div>`;
+      case "desk": return `<div class="frame f-desk">${img}</div>`;
+      case "bare": return `<div class="frame f-bare">${img}</div>`;
       case "card": return `<div class="frame f-card">${s.html}</div>`;
       case "plain": return `<div class="frame f-plain">${img}</div>`;
       default: return `<div class="frame f-window"><div class="wbar"><i></i><i></i><i></i><span>${esc(s.title || it.name)}</span></div>${img}</div>`;
@@ -445,13 +434,13 @@
         </div>`;
     } else if (it.kind === "dubai") {
       body = `
-        <p class="d-desc"><b>FanSUB</b> turns a series episode into a finished fan dub on one Mac. It separates the voices from the music, sorts every line by character, lets the cast record from home in any browser, and AI voices that run on the Mac speak the lines nobody has recorded yet.</p>
-        <p class="d-desc"><b>GameDUB</b>, its sister app, opens a game's folder, finds the voice files and text tables, and times every spoken line, ready to dub.</p>
+        <p class="d-desc"><b>FanDUB</b> turns a series episode into a finished fan dub on one Mac. It separates the voices from the music, sorts every line by character, lets the cast record from home in any browser, and AI voices that run on the Mac speak the lines nobody has recorded yet.</p>
+        <p class="d-desc"><b>GameDUB</b>, its sister app, opens a game's folder, finds the voices and text, times every spoken line, and exports your dub in the game's layout.</p>
         <p class="d-label">Built with</p>
         <ul class="tags"><li>macOS 26 · Apple silicon</li><li>Swift 6</li><li>Runs on device</li><li>Browser recording booth</li></ul>
         <div class="links">
           <a class="btn btn-primary" href="dubai/">Explore DubAI ${ICON.arrow}</a>
-          <a class="btn" href="dubai/#gamedub">GameDUB</a>
+          <a class="btn" href="dubai/gamedub.html">GameDUB</a>
           <a class="btn" href="dubai/scenarios.html">Who it's for</a>
         </div>`;
     } else if (it.kind === "wip") {

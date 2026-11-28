@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GameDUB · get a game ready to dub</title>
+<meta name="description" content="Point GameDUB at a game's folder: it finds the voice files and text, matches every line, times each word, and helps record, generate and export a dub.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="gd">
+<canvas id="waves" aria-hidden="true"></canvas>
+<header class="wall">
+  <nav aria-label="Main">
+    <a class="logo" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#232a4a"/><path d="M7.500 13.500v5" stroke="#f2a93b" stroke-width="2.6" stroke-linecap="round"/><path d="M13 9v14" stroke="#8db8f2" stroke-width="2.6" stroke-linecap="round"/><path d="M19 11.500v9" stroke="#4cc38a" stroke-width="2.6" stroke-linecap="round"/><path d="M24.500 7.500v17" stroke="#c9a0f2" stroke-width="2.6" stroke-linecap="round"/></svg>DubAI</a>
+    <div class="switch"><a href="fandub.html">FanDUB<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#f2a93b"/><path d="M9 21V11l7 5-7 5z" fill="#1a1408"/><path d="M19 11.5c1.6 1 2.5 2.6 2.5 4.5s-.9 3.5-2.5 4.5M22 9c2.4 1.6 3.8 4.1 3.8 7s-1.4 5.4-3.8 7" stroke="#1a1408" stroke-width="2" fill="none" stroke-linecap="round"/></svg></a><a href="gamedub.html" aria-current="page"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#35c9ae"/><path d="M10.5 12h11a4.5 4.5 0 0 1 4.3 5.8l-1.1 3.7a2.3 2.3 0 0 1-3.9.9L18.6 20h-5.2l-2.2 2.4a2.3 2.3 0 0 1-3.9-.9l-1.1-3.7A4.5 4.5 0 0 1 10.5 12z" fill="#05211c"/><path d="M11 14.6v3.2M9.4 16.2h3.2" stroke="#35c9ae" stroke-width="1.6" stroke-linecap="round"/><circle cx="20.6" cy="15.4" r="1" fill="#35c9ae"/><circle cx="22.4" cy="17.4" r="1" fill="#35c9ae"/></svg>GameDUB</a></div>
+    <div class="menu"><a class="l home" href="../index.html#DubAI" aria-label="Home" title="Home"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true" style="display:block"><path d="M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Z"/></svg></a><a class="l" href="#files">What it reads</a><a class="l" href="#timing">Timing</a><a class="l" href="#record">Voices</a><a class="l" href="#export">Export</a><a class="l" href="#needs">What you need</a><a class="cta" href="scenarios.html#games">Who it's for</a></div>
+  </nav>
+  <div class="band" style="padding-top:clamp(20px,3vw,40px)">
+    <div class="wrap">
+      <h1>Games deserve a dub too.</h1>
+      <p class="lead">Most games ship with voices in a handful of languages and subtitles for the rest. GameDUB is a Mac app for game translation and modding teams: point it at a game's folder and it finds the original voice files and the text tables, puts every spoken line together, and times where each word is said, so a dub can match the original.</p>
+    <div class="stats">
+      <div class="stat"><b>8</b><span>engines and audio middleware recognised</span></div>
+      <div class="stat"><b>20+</b><span>voice, text and sound bank formats read</span></div>
+      <div class="stat"><b>0</b><span>files changed in the game's folder</span></div>
+    </div>
+      <figure class="shot hero"><picture><source srcset="img/light/gd-characters.webp" media="(prefers-color-scheme: light)"><img src="img/gd-characters.webp" alt="GameDUB's Characters screen: five speakers with their lines, words, seconds of speech and voice actor" width="1920" height="1200"></picture></figure>
+      <p class="note" style="margin-top:16px">Real GameDUB screens with a made-up sample game, <i>Ashen Keep</i>, dubbed from English into Hungarian.</p>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="gamedub">
+  <div class="wrap">
+    <h2>From a game's folder to a dubbed mod</h2>
+    <div id="files" class="ai-feat">
+      <div class="ai-text">
+        <h3>Drop in a game's folder</h3>
+        <p>Choose the folder, or the <code>.app</code>, or drop it on the Dock icon. GameDUB tells you what it found and what still needs unpacking.</p>
+        <ul class="ticks">
+          <li><b>It knows the engine.</b> Unity, Unreal Engine, Godot, Ren'Py, RPG Maker MV/MZ and GameMaker, and Wwise or FMOD inside them, each read the way that engine writes its files.</li>
+          <li><b>Voices inside sound banks.</b> Voices in Wwise and FMOD banks become lines and are taken out with one button. Music and effects stay out.</li>
+          <li><b>Converted for you.</b> Ogg, Opus, xWMA, Wwise and Xbox audio are converted to WAV with ffmpeg or vgmstream, so every line plays and can be transcribed.</li>
+          <li><b>Scan again, keep the work.</b> After you unpack an archive or the game updates, a new scan keeps timings, dub text and characters.</li>
+        </ul>
+      </div>
+      <figure class="shot"><picture><source srcset="img/light/gd-gamefiles.webp" media="(prefers-color-scheme: light)"><img src="img/gd-gamefiles.webp" alt="Game files screen for Ashen Keep: 1284 voice files, 6 text files and 14 spoken lines; 212 voice files to convert and 3 sound banks to unpack; the engine card reads Unity 2022.3 with Wwise; voice folders by character and the text table used" width="1920" height="1200" loading="lazy"></picture></figure>
+    </div>
+
+    <div class="ai-feat flip">
+      <div class="ai-text">
+        <h3>Every line, with its voice and its speaker</h3>
+        <p>Text and recordings are matched up: the game's ID, who says it, the text and the original voice file, in one table you can search and filter.</p>
+        <ul class="ticks">
+          <li><b>Matched by name or by script.</b> A dialogue script's voice link wins, then the file's path or key, compared without case or punctuation.</li>
+          <li><b>Speakers found for you.</b> From a speaker column, a Ren'Py <code>Character</code>, an RPG Maker name box, or the voice folder (<code>VO/en/guard/…</code> → Guard).</li>
+          <li><b>Menus left out.</b> Item names and tips with no voice and no speaker are counted, not listed as dialogue.</li>
+        </ul>
+      </div>
+      <figure class="shot"><picture><source srcset="img/light/gd-lines.webp" media="(prefers-color-scheme: light)"><img src="img/gd-lines.webp" alt="Lines screen: 14 lines with ID, character, text, length and whether each is timed; the selected line by Mira shows its waveform with where the speech starts and ends, and its voice file and text table" width="1920" height="1200" loading="lazy"></picture></figure>
+    </div>
+
+    <div id="timing" class="ai-feat">
+      <div class="ai-text">
+        <h3>Know when every word is said</h3>
+        <p>Each voice file is transcribed on the Mac with Apple's SpeechAnalyzer. That gives a dub the timing it has to hit.</p>
+        <ul class="ticks">
+          <li><b>Speech start and end.</b> The silence before and after, the pauses, and how fast the line is spoken.</li>
+          <li><b>The game's text, word by word.</b> Each word of the script is matched to the moment it was heard, and words the actor changed or skipped are marked.</li>
+          <li><b>Voice-only lines get text.</b> Barks with no subtitle get their words from the transcription.</li>
+        </ul>
+      </div>
+      <figure class="shot"><picture><source srcset="img/light/gd-timing.webp" media="(prefers-color-scheme: light)"><img src="img/gd-timing.webp" alt="Timing screen: a list of lines with how well each matched, and for the selected line a waveform with word blocks, 0.22 s before the speech, 3.65 s of speech, 1 pause and 2.5 words a second, and the game's text matched word by word with one word not heard" width="1920" height="1200" loading="lazy"></picture></figure>
+    </div>
+
+    <div class="ai-feat flip">
+      <div class="ai-text">
+        <h3>Write a dub that fits</h3>
+        <p>The Script screen puts the dub's text beside the original, with the time each line has.</p>
+        <ul class="ticks">
+          <li><b>Will it fit?</b> Each translation gets an estimate of how long it takes at the original's pace, marked as fitting, short, or how much too long it is.</li>
+          <li><b>The game's limits.</b> A length limit per line, for subtitles and UI that can only hold so many characters.</li>
+          <li><b>A cast for the game.</b> Characters with their lines, words and seconds of speech, a colour and the voice actor who dubs them.</li>
+        </ul>
+      </div>
+      <figure class="shot"><picture><source srcset="img/light/gd-script.webp" media="(prefers-color-scheme: light)"><img src="img/gd-script.webp" alt="Script screen: each English line with its seconds of speech beside a Hungarian dub text, an estimate at the original's pace and a Fits tag" width="1920" height="1200" loading="lazy"></picture></figure>
+    </div>
+
+    <div id="record" class="ai-feat">
+      <div class="ai-text">
+        <h3>A voice for each character</h3>
+        <p>The Voices screen decides, character by character, where the dub's voice comes from.</p>
+        <ul class="ticks">
+          <li><b>Record or generate.</b> A voice actor records on the Takes screen, or the character's lines are generated in a voice copied from their own original lines.</li>
+          <li><b>Pick the voice to copy.</b> Choose which original line the voice is copied from and hear it, or let GameDUB take the longest clear one.</li>
+          <li><b>All the missing lines at once.</b> Generate a take for every line of theirs with dub text and no take yet; each waits on Takes for a listen.</li>
+        </ul>
+      </div>
+      <figure class="shot"><picture><source srcset="img/light/gd-voices.webp" media="(prefers-color-scheme: light)"><img src="img/gd-voices.webp" alt="Voices screen: the voice model panel, then a card per character: Gate Guard, The Warden and the Blacksmith generated from the original with the line their voice is copied from, Mira recorded by her voice actor Anna K., and a Generate missing button on each generated character" width="1920" height="1200" loading="lazy"></picture></figure>
+    </div>
+
+    <div class="ai-feat flip">
+      <div class="ai-text">
+        <h3>Record from a browser</h3>
+        <p>Voice actors join from their own browser, the same way as in a FanDUB fandub session.</p>
+        <ul class="ticks">
+          <li><b>One link, one password.</b> Each actor takes a character and sees only its lines, with the dub's text and the original voice.</li>
+          <li><b>Takes come to you.</b> A take arrives on the Takes screen with the actor's name, the silence around the voice cut off.</li>
+          <li><b>Your network, your files.</b> The Mac serves the session itself, over HTTPS with a certificate or behind a proxy. Recording in the browser needs HTTPS.</li>
+        </ul>
+      </div>
+      <figure class="shot"><picture><source srcset="img/light/gd-session.webp" media="(prefers-color-scheme: light)"><img src="img/gd-session.webp" alt="Recording session screen: Start session, the connection choices, and the join link with a QR code and password" width="1920" height="1200" loading="lazy"></picture></figure>
+    </div>
+
+    <div class="ai-feat">
+      <div class="ai-text">
+        <h3>Record, generate, approve</h3>
+        <p>The Takes screen lists every line still to dub, with its takes so far.</p>
+        <ul class="ticks">
+          <li><b>Three ways to a take.</b> Record it with the microphone, generate it in the character's voice (copied from one of their original lines, at the original's length), or add an audio file.</li>
+          <li><b>Listen and decide.</b> Play each take beside the original's length, approve one per line or reject it. Takes that run longer than the original are marked.</li>
+          <li><b>Fix it by hand.</b> Open a take in the editor under the original voice: cut it into parts, move and trim them, cut the silences, change speed, pitch and level. The recording is never changed; the export writes the take as edited.</li>
+          <li><b>The voice model, on this Mac.</b> Generating uses OmniVoice, downloaded once from this screen and shared with FanDUB. Its licence allows non-commercial use only.</li>
+        </ul>
+      </div>
+      <figure class="shot"><picture><source srcset="img/light/gd-takes.webp" media="(prefers-color-scheme: light)"><img src="img/gd-takes.webp" alt="Takes screen: the voice model panel with a Download button, 12 lines without an approved take, 2 waiting and 2 approved; a line by Mira with a waiting take and a rejected one, both marked longer than the original, and Generate, Record and Add take buttons on every line" width="1920" height="1200" loading="lazy"></picture></figure>
+    </div>
+
+    <div class="ai-feat flip">
+      <div class="ai-text">
+        <h3>Shape each voice</h3>
+        <p>The Voice effects screen gives a character the sound the game needs.</p>
+        <ul class="ticks">
+          <li><b>Effects and presets.</b> Pitch, voice changers, robot and radio sounds, tone, compressor, echo and room, with presets you can save.</li>
+          <li><b>Your plug-ins too.</b> Installed Audio Unit effects run after the built-in ones, each in its own process.</li>
+          <li><b>Hear it, then export it.</b> Switch before and after on any take. The takes stay as recorded; the export applies the effects.</li>
+        </ul>
+      </div>
+      <figure class="shot"><picture><source srcset="img/light/gd-effects.webp" media="(prefers-color-scheme: light)"><img src="img/gd-effects.webp" alt="Voice effects screen: the characters, a take to hear before and after, the effects with their sliders and the plug-in list" width="1920" height="1200" loading="lazy"></picture></figure>
+    </div>
+
+    <div id="export" class="ai-feat">
+      <div class="ai-text">
+        <h3>Export over the game</h3>
+        <p>The Export screen writes the approved takes into a folder laid out like the game's.</p>
+        <ul class="ticks">
+          <li><b>Same names, same folders.</b> Each take is written at its original's path, so the folder can be copied over the game's or packed as a mod, with a <code>manifest.json</code> listing every file.</li>
+          <li><b>The format the game expects.</b> Each take is converted with ffmpeg to its original's format, sample rate and channels. Wwise, XMA and xWMA can't be written; those takes keep their own format and the screen says so.</li>
+          <li><b>Into the sound banks too.</b> Voices inside Wwise and FMOD banks are written by rewriting the bank in PCM, which both engines play. The game's own folder is never written to.</li>
+        </ul>
+      </div>
+      <figure class="shot"><picture><source srcset="img/light/gd-export.webp" media="(prefers-color-scheme: light)"><img src="img/gd-export.webp" alt="Export screen: 2 takes to write, 12 lines keep the original voice, 0 approved but can't be written; the output lists Audio/VO/en/guard/gate_guard_01.wav and gate_guard_02.wav" width="1920" height="1200" loading="lazy"></picture></figure>
+    </div>
+
+    <h3 style="margin-top:72px">The engines it reads</h3>
+    <div class="models">
+      <div class="model"><span class="what">Visual novels</span><b>Ren'Py</b><p><code>.rpy</code> scripts: every line, its speaker and its <code>voice</code> file. Unpack <code>.rpa</code> and <code>.rpyc</code> first.</p></div>
+      <div class="model"><span class="what">RPGs</span><b>RPG Maker MV/MZ</b><p>Messages in maps, common events and troops, the name box, and the sound played as each line's voice.</p></div>
+      <div class="model"><span class="what">Engine</span><b>Godot</b><p>Dialogue Manager and Dialogic files, translation CSV and PO; <code>.pck</code> contents listed.</p></div>
+      <div class="model"><span class="what">Engine</span><b>GameMaker</b><p>Streamed Ogg voices and text tables; strings and sounds in the data file counted.</p></div>
+      <div class="model"><span class="what">Engine</span><b>Unity</b><p>StreamingAssets and loose files read; <code>.assets</code> and bundles to export with AssetRipper.</p></div>
+      <div class="model"><span class="what">Engine</span><b>Unreal Engine</b><p><code>.locres</code> string tables in every version; <code>.pak</code> and IoStore to unpack first.</p></div>
+      <div class="model"><span class="what">Audio middleware</span><b>Wwise</b><p>SoundbanksInfo names numbered <code>.wem</code> files; voices in <code>.bnk</code> and <code>.pck</code> become lines, with their languages.</p></div>
+      <div class="model"><span class="what">Audio middleware</span><b>FMOD</b><p>Each sound's name and length from FSB5 banks; voices taken out with vgmstream.</p></div>
+    </div>
+    <div class="two" style="margin-top:40px">
+      <div>
+        <h3>Text it understands</h3>
+        <div class="langs"><span class="chip">CSV · TSV</span><span class="chip">JSON</span><span class="chip">gettext PO</span><span class="chip">Ren'Py .rpy</span><span class="chip">Godot .dialogue · .dtl</span><span class="chip">Unreal .locres</span><span class="chip">.txt / .lab transcripts</span></div>
+        <h3 style="margin-top:24px">Voices it plays</h3>
+        <div class="langs"><span class="chip">WAV · FLAC · MP3 · M4A · AIFF</span><span class="chip">Ogg · Opus · xWMA <i style="font-style:normal;color:var(--soft)">via ffmpeg</i></span><span class="chip">Wwise .wem · XMA <i style="font-style:normal;color:var(--soft)">via vgmstream</i></span></div>
+      </div>
+      <div>
+        <h3>Not yet</h3>
+        <div class="b3" style="margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))">
+          <div class="card soon"><span class="k">Console formats</span><p>XMA and xWMA voices can't be written, and encrypted FMOD banks can't be rewritten: those lines keep their original voice.</p></div>
+        </div>
+        <p class="note" style="margin-top:12px">Everything else, from scanning the game to writing the dub into its banks, works today. Banks rewritten in PCM are bigger than the originals.</p>
+      </div>
+    </div>
+    <div class="two" style="margin-top:40px;align-items:center">
+      <figure class="shot"><picture><source srcset="img/light/gd-projects.webp" media="(prefers-color-scheme: light)"><img src="img/gd-projects.webp" alt="GameDUB's Projects screen: Ashen Keep (English to Hungarian, 14 lines, 5 characters, 58 s of speech, 13 of 14 timed) and Lantern Hollow (English to German)" width="1920" height="1200" loading="lazy"></picture></figure>
+      <div>
+        <p class="fair">The game's folder is only ever read. Projects, converted voices and sounds taken out of banks are saved in GameDUB's own folder, and transcription runs on the Mac. Dub only games whose licence or mod policy allows it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band wall" id="needs">
+  <div class="wrap two" style="margin-top:0">
+    <div>
+      <h2>What you need</h2>
+      <div class="rows" style="margin-top:20px">
+        <div class="row" style="grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)"><div class="h"><b>Host</b></div><div class="s">One Mac with Apple silicon and macOS 26, with ffmpeg from Homebrew</div></div>
+        <div class="row" style="grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)"><div class="h"><b>Wwise and FMOD audio</b></div><div class="s">vgmstream from Homebrew</div></div>
+        <div class="row" style="grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)"><div class="h"><b>Voice actors</b></div><div class="s">A browser and a microphone; no Mac and no install. Recording in the browser needs HTTPS or a proxy.</div></div>
+        <div class="row" style="grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)"><div class="h"><b>AI voices (optional)</b></div><div class="s">The OmniVoice model, a 1.4 GB download from the Takes or Voices screen</div></div>
+      </div>
+    </div>
+    <div>
+      <h2>Dub responsibly</h2>
+      <p class="fair" style="margin-top:20px">Dub only games whose licence or mod policy allows it. Clone a voice only with its owner's consent; the voice model's licence (CC BY-NC 4.0) allows non-commercial use only.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span><b style="color:var(--ink)">GameDUB</b> · a game's spoken lines, ready to dub</span><span><a href="./">Both apps</a> · <a href="fandub.html">FanDUB</a> · <a href="scenarios.html">Who it's for</a> · Screens show a made-up game.</span></div>
+</footer>
+<script src="waves.js"></script>
+</body>
+</html>

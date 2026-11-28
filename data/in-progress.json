@@ -1,5 +1,5 @@
 {
-  "_comment": "Projects on the 'In progress' page (in-progress.html). Not on GitHub, so everything here is curated. devices: one or more device frames (window, tv, android, ios), each with its own screenshots. status: \"live\" puts a project in the Live group of the home page dock. Mindheim is on the home page and has its own page (data/mindheim.json).",
+  "_comment": "Projects on the 'In progress' page (in-progress.html). Not on GitHub, so everything here is curated. devices: one or more device frames (window, bare, tv, android, ios), each with its own screenshots. status: \"live\" puts a project in the Live group of the home page dock. Mindheim is on the home page and has its own page (data/mindheim.json).",
   "platforms": ["Web", "Android", "iOS", "Desktop"],
   "projects": [
     {
@@ -68,6 +68,37 @@
             ["assets/shots/BrickSplit/ios/sort.jpg", "Your bricks"],
             ["assets/shots/BrickSplit/ios/sort-dark.jpg", "Dark theme"],
             ["assets/shots/BrickSplit/ios/settings.jpg", "Settings"]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "termin",
+      "title": "Termin",
+      "platform": "macOS · Windows in development",
+      "accent": "#3ddc84",
+      "icon": "assets/shots/Termin/icon.png",
+      "tagline": "Every server you run, one window.",
+      "description": "A native SSH client with terminals, SFTP, tunnels, containers and automations side by side. All SSH logic, state and background jobs live in one Go library, and each app is a native shell on top of it. The Mac app is built from source for now; the Windows app so far covers the host list, terminal tabs and the vault.",
+      "highlights": [
+        ["Your ssh config, as it is", "Hosts come straight from ~/.ssh/config, with groups, tags, colours and jump host chains, plus hosts kept only in the app."],
+        ["Everything in one window", "Terminal tabs, a dual-pane SFTP browser, local, remote and SOCKS5 tunnels, Docker and Kubernetes, snippets and scheduled automations."],
+        ["Timeline and replay", "Every session, command, dropped connection and transfer of the last 7 days on one time axis, with the terminal replayed at any moment."],
+        ["Careful with production", "Risky commands on protected groups are held until you approve them with Touch ID. An encrypted vault; passwords stay in the Keychain."]
+      ],
+      "stack": ["Go core", "SwiftUI · Liquid Glass", "WinUI 3 · .NET 10", "Protocol Buffers"],
+      "devices": [
+        {
+          "frame": "bare",
+          "shots": [
+            ["assets/shots/Termin/terminal.webp", "Terminal through a jump host"],
+            ["assets/shots/Termin/timeline.webp", "Timeline"],
+            ["assets/shots/Termin/host-detail.webp", "Host details"],
+            ["assets/shots/Termin/sftp.webp", "SFTP"],
+            ["assets/shots/Termin/containers.webp", "Containers"],
+            ["assets/shots/Termin/tunnels.webp", "Port forwarding"],
+            ["assets/shots/Termin/automations.webp", "Automations"],
+            ["assets/shots/Termin/appearance.webp", "Appearance"]
           ]
         }
       ]

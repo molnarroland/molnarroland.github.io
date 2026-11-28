@@ -151,7 +151,7 @@ kbd { display: inline-grid; place-items: center; min-width: 20px; height: 20px; 
   -webkit-box-reflect: below 6px linear-gradient(transparent 74%, rgb(0 0 0 / .22));
 }
 .frame img { width: 100%; height: auto; }
-.f-window, .f-tv, .f-desk, .f-plain, .f-card { width: min(66cqw, 108cqh); }
+.f-window, .f-tv, .f-desk, .f-bare, .f-plain, .f-card { width: min(66cqw, 108cqh); }
 .f-window img, .f-desk, .f-card { aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
 .wbar { display: flex; align-items: center; gap: 7px; height: 28px; padding: 0 12px; background: var(--chrome); border-bottom: 1px solid var(--line); }
 .wbar i { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; }
@@ -162,29 +162,18 @@ kbd { display: inline-grid; place-items: center; min-width: 20px; height: 20px; 
 .f-tv img { aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; }
 .f-phone { height: 76cqh; aspect-ratio: 9 / 19.5; border: 8px solid #0d0e11; border-radius: 34px; background: #000; }
 .f-phone img { width: 100%; height: 100%; object-fit: cover; }
-.f-desk { position: relative; }
+/* Menu bar app: transparent cut-outs of its views on a backdrop split like the app's bars. */
+.f-desk { position: relative; background: linear-gradient(90deg, light-dark(#d5e8ff, #12263f) 50%, light-dark(#ffe5cc, #3a2412) 50%); }
+.f-desk img { position: absolute; inset: 0; margin: auto; width: auto; height: auto; max-width: 66%; max-height: 90%; filter: drop-shadow(0 14px 26px rgb(0 0 0 / .35)); }
+/* Window captures that bring their own chrome, rounded corners and shadow. */
+.f-bare { aspect-ratio: 3 / 2; background: none; box-shadow: none; -webkit-box-reflect: unset; }
+.f-bare img { height: 100%; object-fit: contain; }
 .f-card { display: grid; place-items: center; background: linear-gradient(140deg, color-mix(in srgb, var(--accent) 70%, #000), #111318); color: #fff; font-size: clamp(28px, 6cqw, 64px); font-weight: 700; letter-spacing: -.03em; }
 @media (max-width: 900px) {
-  .f-window, .f-tv, .f-desk, .f-plain, .f-card { width: min(84cqw, 112cqh); }
+  .f-window, .f-tv, .f-desk, .f-bare, .f-plain, .f-card { width: min(84cqw, 112cqh); }
   .f-phone { height: 80cqh; }
 }
 
-/* Menu bar panel mock-up (ClaudeProfileBar has no screenshots) */
-.mock { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(120% 90% at 20% 0%, rgb(106 165 255 / .35), transparent 60%), linear-gradient(160deg, #2a3350, #151a2a); font-size: clamp(9px, 1.6cqw, 14px); }
-.mock-bar { position: absolute; inset: 0 0 auto; height: 2em; display: flex; justify-content: flex-end; align-items: center; gap: 1.2em; padding: 0 1.2em; background: rgb(255 255 255 / .14); color: #fff; font-weight: 600; }
-.mock-panel { width: 60%; padding: 1.2em; border-radius: 1.2em; background: rgb(28 30 38 / .9); border: 1px solid rgb(255 255 255 / .1); color: #e8e9ee; box-shadow: 0 20px 50px -10px rgb(0 0 0 / .6); }
-.mock-head { display: flex; justify-content: space-between; margin-bottom: .8em; }
-.mock-pill { padding: .25em .9em; border-radius: 999px; font-weight: 600; }
-.mock-pill.p { background: #6aa5ff; color: #0b1020; }
-.mock-pill.w { background: rgb(255 255 255 / .1); }
-.mock-row { margin-top: .8em; }
-.mock-row .n { display: flex; justify-content: space-between; font-weight: 600; }
-.mock-row .n span:nth-child(2) { color: #9aa0ad; font-size: .85em; letter-spacing: .06em; }
-.mock-track { position: relative; height: .5em; margin-top: .35em; border-radius: 99px; background: rgb(255 255 255 / .1); overflow: hidden; }
-.mock-track i { position: absolute; top: 0; bottom: 0; }
-.mock-track i.p { left: 0; background: #6aa5ff; }
-.mock-track i.w { right: 0; background: #f59e0b; }
-.mock-track i.w.hot { background: #ef4444; }
 
 /* Controls under the stage */
 .vbar { position: relative; z-index: 2; display: flex; align-items: center; gap: 12px; padding: 4px 20px 16px; }

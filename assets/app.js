@@ -1,7 +1,7 @@
 /* Home page: the published projects, read live from the GitHub API with a
    committed snapshot as fallback. Shared pieces come from core.js (window.SC). */
 (() => {
-  const { $, esc, ICON, COMPONENTS, getJSON, renderHero, deviceCarousel, tilt, reveals, glowCards, scrollSpy, countUp, openLightbox, toShots } = window.SC;
+  const { $, esc, ICON, getJSON, renderHero, deviceCarousel, tilt, reveals, glowCards, scrollSpy, countUp, openLightbox, toShots } = window.SC;
   const USER = "molnarroland";
   const API = "https://api.github.com";
   const GH = { Accept: "application/vnd.github+json" };
@@ -40,45 +40,6 @@
       return { profile, list, source: "Cached GitHub snapshot" };
     }
   }
-
-  // Ported from the hero of https://molnarroland.github.io/ClaudeProfileBar/
-  COMPONENTS["profile-panel"] = () => {
-    const bar = (label, p, w, hot) => `
-      <div class="bar">
-        <div class="nums"><span class="pct p">${p[0]}%</span><span class="label">${label}</span><span class="pct w${hot ? " hot" : ""}">${w[0]}%</span></div>
-        <div class="track"><div class="fill p" style="width:${p[0] / 2}%"></div><div class="fill w" style="width:${w[0] / 2}%"></div></div>
-        <div class="resets"><span>${p[1]}</span><span>${w[1]}</span></div>
-      </div>`;
-    return `
-    <div class="cpb desk-inner" role="img" aria-label="Claude Profile Bar's menu bar panel showing Personal and Work usage side by side">
-      <div class="menubar">
-        <span>Wi‑Fi</span>
-        <span class="item"><svg><use href="#i-person"/></svg>42%</span>
-        <span>Fri 9:41</span>
-      </div>
-      <div class="panel">
-        <div class="p-head">
-          <div class="side">
-            <span class="pill personal active"><svg><use href="#i-person"/></svg>Personal<svg class="tick"><use href="#i-check"/></svg></span>
-            <svg class="chev"><use href="#i-chevrons"/></svg>
-          </div>
-          <div class="side"><span class="pill work">Work<svg><use href="#i-briefcase"/></svg></span></div>
-        </div>
-        ${bar("SESSION", [42, "in 2 hours"], [7, "in 4 hours"])}
-        ${bar("WEEK", [18, "in 3 days"], [81, "in 5 days"])}
-        ${bar("WEEK, OPUS", [64, "in 3 days"], [97, "in 5 days"], true)}
-        <div class="p-foot">
-          <svg><use href="#i-gear"/></svg>
-          <span class="seg"><span class="on">Both</span><span><svg><use href="#i-window"/></svg></span><span><svg><use href="#i-terminal"/></svg></span></span>
-          <span class="right"><svg><use href="#i-refresh"/></svg><span class="quit">Quit</span></span>
-        </div>
-      </div>
-      <div class="legend">
-        <span><i class="dot" style="background:var(--personal)"></i>Personal fills left</span>
-        <span><i class="dot" style="background:var(--work)"></i>Work fills right</span>
-      </div>
-    </div>`;
-  };
 
   /* ---------------- Rendering ---------------- */
   function pagesUrl(r) {
@@ -303,7 +264,8 @@
       const byName = new Map(repos.map((r) => [r.name.toLowerCase(), r]));
       const projects = showcase.projects
         .filter((p) => byName.has(p.name.toLowerCase()))
-        .map((p) => ({ ...p, shots: toShots(p.shots) }));
+        // This page is always dark, so the menu bar panel shows only its dark captures.
+        .map((p) => ({ ...p, shots: toShots(p.frame === "menubar" ? p.shots.filter(([s]) => s.includes("-dark.")) : p.shots) }));
       const featured = new Set(projects.map((p) => p.name.toLowerCase()));
 
       renderProfile(profile, repos);

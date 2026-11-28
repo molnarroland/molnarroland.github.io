@@ -225,9 +225,8 @@ img { display: block; max-width: 100%; }
   background: linear-gradient(#34353f, #121318); box-shadow: 0 10px 24px -6px rgba(0, 0, 0, .9);
 }
 
-/* ---------- Menu bar desk + Claude Profile Bar panel ----------
-   The panel is the hero mock-up from ClaudeProfileBar's homepage (dark theme),
-   drawn at a fixed 540x368 design size and scaled to fit via --k. */
+/* ---------- Menu bar desk ----------
+   Transparent cut-outs of a menu bar app's views on a desktop backdrop. */
 .desk {
   position: relative; width: 100%; aspect-ratio: 540 / 368; overflow: hidden; border-radius: 16px;
   border: 1px solid rgba(255, 255, 255, .12);
@@ -237,63 +236,14 @@ img { display: block; max-width: 100%; }
     linear-gradient(160deg, #141a33, #0b0d18);
   box-shadow: 0 40px 120px -30px rgba(0, 0, 0, .9);
 }
-.desk-inner { position: absolute; left: 0; top: 0; width: 540px; height: 368px; transform: scale(var(--k, 1)); transform-origin: 0 0; }
-.cpb {
-  --surface: #262524; --text: #f2f1ee; --muted: #a8a6a1; --faint: #7d7b77; --line: #34322f; --track: #3a3936;
-  --bg-alt: #1d1c1b; --personal: #3b9bff; --work: #ff9f45; --red: #ff6369;
-  color: var(--text); font: 13px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+.desk img, .desk .carousel .slide > img {
+  position: absolute; inset: 0; margin: auto; width: auto; height: auto; max-width: 70%; max-height: 88%;
+  object-fit: contain; filter: drop-shadow(0 16px 28px rgba(0, 0, 0, .55));
 }
-.cpb svg { width: 14px; height: 14px; display: block; }
-.cpb .menubar {
-  height: 28px; display: flex; justify-content: flex-end; align-items: center; gap: 16px; padding: 0 14px;
-  background: rgba(20, 20, 24, .5); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255, 255, 255, .06);
-  font-size: 12px; color: var(--muted);
-}
-.cpb .menubar .item {
-  display: inline-flex; align-items: center; gap: 4px; color: var(--text); font-weight: 500; font-variant-numeric: tabular-nums;
-  padding: 2px 6px; border-radius: 5px; background: rgba(255, 255, 255, .14);
-}
-.cpb .panel {
-  position: absolute; top: 34px; right: 22px; width: 340px; padding: 14px;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 16px 48px rgba(0, 0, 0, .5);
-}
-.cpb .p-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-.cpb .side { display: flex; align-items: center; gap: 1px; }
-.cpb .pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 99px; font-weight: 600; }
-.cpb .pill svg { width: 15px; height: 15px; }
-.cpb .pill.personal svg { color: var(--personal); }
-.cpb .pill.work svg { color: var(--work); }
-.cpb .pill.active.personal { background: color-mix(in srgb, var(--personal) 16%, transparent); }
-.cpb .chev { color: var(--faint); width: 20px; height: 20px; padding: 3px; }
-.cpb .bar { margin-bottom: 10px; }
-.cpb .nums { display: flex; justify-content: space-between; align-items: baseline; }
-.cpb .pct { font-weight: 600; font-size: 12px; font-variant-numeric: tabular-nums; }
-.cpb .pct.p { color: var(--personal); }
-.cpb .pct.w { color: var(--work); }
-.cpb .pct.hot { color: var(--red); }
-.cpb .label { font-size: 10px; letter-spacing: .04em; color: var(--muted); }
-.cpb .track { position: relative; height: 6px; margin: 4px 0 6px; background: var(--track); border-radius: 3px; }
-.cpb .track::after { content: ""; position: absolute; left: calc(50% - .5px); top: -3px; width: 1px; height: 12px; background: var(--faint); }
-.cpb .fill { position: absolute; top: 0; height: 100%; }
-.cpb .fill.p { right: 50%; background: var(--personal); border-radius: 3px 0 0 3px; }
-.cpb .fill.w { left: 50%; background: var(--work); border-radius: 0 3px 3px 0; }
-.cpb .resets { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); }
-.cpb .p-foot {
-  display: flex; align-items: center; justify-content: space-between; margin-top: 4px; padding-top: 10px;
-  border-top: 1px solid var(--line); font-size: 12px; color: var(--muted);
-}
-.cpb .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
-.cpb .seg span { display: inline-flex; align-items: center; padding: 3px 9px; }
-.cpb .seg span + span { border-left: 1px solid var(--line); }
-.cpb .seg .on { background: var(--bg-alt); color: var(--text); font-weight: 600; }
-.cpb .right { display: flex; align-items: center; gap: 10px; }
-.cpb .quit { border: 1px solid var(--line); border-radius: 6px; padding: 1px 8px; }
-.cpb .legend {
-  position: absolute; right: 22px; bottom: 16px; width: 340px; display: flex; justify-content: center; gap: 18px;
-  font-size: 12px; color: rgba(255, 255, 255, .75);
-}
-.cpb .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+/* Window captures that bring their own chrome and shadow. */
+.bare { position: relative; width: 100%; aspect-ratio: 3 / 2; }
+.bare > img, .bare .carousel .slide > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.bare .carousel .slide > img { object-position: center; }
 
 /* ---------- Marquee ---------- */
 .marquee {
@@ -335,6 +285,8 @@ main { width: min(1240px, 100% - 40px); margin: 0 auto; }
 }
 .p-thumbs.tv button { aspect-ratio: 16 / 9; }
 .p-thumbs button img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.p-thumbs.menubar button, .p-thumbs.bare button { height: 56px; }
+.p-thumbs.menubar button img, .p-thumbs.bare button img { object-fit: contain; object-position: center; }
 .p-thumbs button:hover { opacity: .85; transform: translateY(-2px); }
 .p-thumbs button.on { opacity: 1; border-color: var(--pa); box-shadow: 0 0 0 1px var(--pa), 0 6px 20px -6px var(--pa); }
 .p-thumbs button.on::after {
@@ -479,7 +431,7 @@ main { width: min(1240px, 100% - 40px); margin: 0 auto; }
 a.lib-shot { display: block; }
 .lib-used .chip img.on-light { padding: 2px; }
 
-/* DubAI card: FanSUB and GameDUB, with one screenshot of each */
+/* DubAI card: FanDUB and GameDUB, with one screenshot of each */
 .dubai-card {
   --pa: #f2a93b; margin-bottom: 16px;
   background: linear-gradient(var(--bg-2), var(--bg-2)) padding-box, linear-gradient(120deg, #f2a93b, #c9a0f2 50%, #35c9ae) border-box;

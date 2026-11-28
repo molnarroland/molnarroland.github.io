@@ -13,19 +13,6 @@
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <!-- Icons for the Claude Profile Bar panel mock-up -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="3.4" fill="currentColor"/><path d="M5.8 18.4c1.4-2.3 3.6-3.5 6.2-3.5s4.8 1.2 6.2 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-      <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
-      <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="m7.5 12.3 3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-      <symbol id="i-chevrons" viewBox="0 0 24 24"><path d="m8 9.5 4-4 4 4M8 14.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-      <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-      <symbol id="i-window" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 9h18" stroke="currentColor" stroke-width="1.8"/></symbol>
-      <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m7.5 9.5 3 2.5-3 2.5M12.5 15h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4v4h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    </defs>
-  </svg>
   <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="grain" aria-hidden="true"></div>
   <div class="spotlight" aria-hidden="true"></div>
@@ -93,30 +80,31 @@
           <div><div class="p-kicker">2 macOS apps · local AI</div><h2 class="p-name">DubAI</h2></div>
         </div>
         <p class="p-tagline">Your language deserves a dub too.</p>
-        <p class="p-desc"><b>FanSUB</b> turns a series episode into a finished fan dub on one Mac. It separates the voices from the music, sorts every line by character, lets the cast record from home in any browser, and AI voices that run on the Mac speak the lines nobody has recorded yet. <b>GameDUB</b>, its sister app, opens a game's folder, finds the voice files and text tables, and times every spoken line, ready to dub.</p>
+        <p class="p-desc"><b>FanDUB</b> turns a series episode into a finished fan dub on one Mac. It separates the voices from the music, sorts every line by character, lets the cast record from home in any browser, and AI voices that run on the Mac speak the lines nobody has recorded yet. <b>GameDUB</b>, its sister app, opens a game's folder, finds the voices and text, times every spoken line, and exports your dub in the game's layout.</p>
         <div class="chips">
           <span class="chip">macOS 26 · Apple silicon</span><span class="chip">Swift 6</span><span class="chip">Runs on device</span><span class="chip">Browser recording booth</span>
         </div>
         <div class="p-links">
           <a class="btn btn-accent" href="dubai/">Explore DubAI <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042l2.97-2.97H3.75a.75.75 0 0 1 0-1.5h7.44L8.22 4.03a.75.75 0 0 1 0-1.06Z"/></svg></a>
-          <a class="btn" href="dubai/#gamedub">GameDUB</a>
+          <a class="btn" href="dubai/gamedub.html">GameDUB</a>
           <a class="btn" href="dubai/scenarios.html">Who it's for</a>
         </div>
       </div>
       <div class="dubai-shots">
-        <a class="dubai-shot fs" href="dubai/#how"><img src="dubai/img/fs-assign.webp" alt="FanSUB's Assign lines screen: the episode playing, the current line and the character who says it" loading="lazy" width="1920" height="1200"><span>FanSUB · Assign lines</span></a>
-        <a class="dubai-shot gd" href="dubai/#gamedub"><img src="dubai/img/gd-lines.webp" alt="GameDUB's Lines screen: every spoken line of a game with its character, text, length and timing" loading="lazy" width="1920" height="1200"><span>GameDUB · Lines</span></a>
+        <a class="dubai-shot fs" href="dubai/fandub.html#how"><img src="dubai/img/fs-assign.webp" alt="FanDUB's Assign lines screen: the episode playing, the current line and the character who says it" loading="lazy" width="1920" height="1200"><span>FanDUB · Assign lines</span></a>
+        <a class="dubai-shot gd" href="dubai/gamedub.html"><img src="dubai/img/gd-lines.webp" alt="GameDUB's Lines screen: every spoken line of a game with its character, text, length and timing" loading="lazy" width="1920" height="1200"><span>GameDUB · Lines</span></a>
       </div>
     </div>
 
     <a class="wip-card reveal" href="in-progress.html">
       <div>
         <h2>More on my desk</h2>
-        <p>A 3D game about our dog, a LEGO sorting app with native Android and iPhone versions, a pallet planner for a warehouse, and a timetable planner for a child development centre.</p>
+        <p>A 3D game about our dog, a LEGO sorting app with native Android and iPhone versions, a native SSH client, a pallet planner for a warehouse, and a timetable planner for a child development centre.</p>
       </div>
       <div class="wip-thumbs" aria-hidden="true">
         <img src="assets/shots/KajsziSzimulator/icon.png" alt="">
         <img src="assets/shots/BrickSplit/icon.png" alt="">
+        <img src="assets/shots/Termin/icon.png" alt="">
         <img src="assets/shots/RaklapRendezo/icon.svg" alt="">
         <img src="assets/shots/Fejlesztohaz/icon.svg" alt="">
       </div>
